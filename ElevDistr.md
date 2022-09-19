@@ -43,7 +43,7 @@ Please note that you need to register a Google API in order to be able to produc
 
 ![Area image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/area.png)
 
-![Histogram image](https://myoctocat.com/assets/images/base-octocat.svg)
+![Histogram image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/histogram.png)
 
 Furthermore, even though it is possible to change the treeline definition by changing the threshold for minimal growing season length and growing season temperature, this option should only be changed if you know what you are doing. Changed thresholds have a big impact on the computational output and are carefully chosen based on Paulsen and Körner, Alp. Bot. 124: 1-12 (2014).
 
