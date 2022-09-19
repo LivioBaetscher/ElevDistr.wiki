@@ -1,4 +1,18 @@
+---
+title: "ElevDistr"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{ElevDistr}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
 
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
 ```{r, message=FALSE, include = FALSE}
 library(ElevDistr)
 ```
