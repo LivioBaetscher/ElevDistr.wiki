@@ -1,22 +1,3 @@
----
-title: "ElevDistr"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{ElevDistr}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
----
-
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
-```{r, message=FALSE, include = FALSE}
-library(ElevDistr)
-```
-
 ## Getting started
 The package ElevDistr can be installed via CRAN or from GitHub using the package [devtools](https://cran.r-project.org/web/packages/devtools/index.html).  
 Stable version from CRAN:
