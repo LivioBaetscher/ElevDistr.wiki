@@ -16,10 +16,10 @@ Now everything is set up and you are ready to start.
 ## Process a single data point
 Computing the distance to the treeline for a single point is the easiest task. Except for climatic layers and the elevation model, ElevDistr contains everything needed for this task. First of all, it is essential that two climatic rasters are imported: one for growing season length (gsl) and one for growing season temperature (gst). I suggest to use the layers from [CHELSA](https://chelsa-climate.org/). The user is free to use different climatic layers, but it is highly recommended to customize the object `pointsAboveTreeline` when using layers other than the CHELSA rasters. The algorithm does not break when this adjustment is not done, but it is very likely that this has negative effects on the computation time.
 ```{r}
-gstURL <- paste0("https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/",
-                 "GLOBAL/climatologies/1981-2010/bio/CHELSA_gst_1981-2010_V.2.1.tif")
-gslURL <- paste0("https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/",
-                 "GLOBAL/climatologies/1981-2010/bio/CHELSA_gsl_1981-2010_V.2.1.tif")
+gstURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
+                 "climatologies/1981-2010/bio/CHELSA_gst_1981-2010_V.2.1.tif")
+gslURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
+                 "climatologies/1981-2010/bio/CHELSA_gsl_1981-2010_V.2.1.tif")
 
 gst <- terra::rast(gstURL)
 gsl <- terra::rast(gslURL)
@@ -95,10 +95,10 @@ ranunculusSampled <- ranunculusFiltered %>% group_by(scientificName) %>% slice_h
 The data is now almost ready for classification. The classification works in the same way as in the example with a single point. The only difference: now vectors for the longitude, latitude and the elevation are used as a imput.
 ```{r print = FALSE}
 #Import climatic layers
-gstURL <- paste0("https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/",
-                 "GLOBAL/climatologies/1981-2010/bio/CHELSA_gst_1981-2010_V.2.1.tif")
-gslURL <- paste0("https://os.zhdk.cloud.switch.ch/envicloud/chelsa/chelsa_V2/",
-                 "GLOBAL/climatologies/1981-2010/bio/CHELSA_gsl_1981-2010_V.2.1.tif")
+gstURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
+                 "climatologies/1981-2010/bio/CHELSA_gst_1981-2010_V.2.1.tif")
+gslURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
+                 "climatologies/1981-2010/bio/CHELSA_gsl_1981-2010_V.2.1.tif")
 
 gst <- terra::rast(gstURL)
 gsl <- terra::rast(gslURL)
