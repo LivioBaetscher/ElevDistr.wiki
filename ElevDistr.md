@@ -104,15 +104,15 @@ gst <- terra::rast(gstURL)
 gsl <- terra::rast(gslURL)
 
 #Import the DEM
-gmted2010URL <- paste0("https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/topo/downloads/GMTED/",
-                      "Global_tiles_GMTED/300darcsec/med/E000/30N000E_20101117_gmted_med300.tif")
+gmted2010URL2 <- paste0("https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/topo/downloads/GMTED/",
+                      "Global_tiles_GMTED/300darcsec/med/E000/50N000E_20101117_gmted_med300.tif")
 
-gmted2010Part <- terra::rast(gmted2010URL)
+gmted2010Part2 <- terra::rast(gmted2010URL)
 
 #Run classification for the first five elements
 elev <- distance_to_treeline(lon = ranunculusSampled$decimalLongitude[1:5],
                              lat = ranunculusSampled$decimalLatitude[1:5], gstRaster = gst,
-                             gslRaster = gsl, elevationRaster = gmted2010Part, pointDf = pointsAboveTreeline,
+                             gslRaster = gsl, elevationRaster = gmted2010Part2, pointDf = pointsAboveTreeline,
                              elevation = ranunculusSampled$elevation[1:5], plot = FALSE,
                              plotHist = FALSE, gstMin = 6.4, gslMin = 94)
 ```
