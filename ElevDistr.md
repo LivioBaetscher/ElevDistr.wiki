@@ -31,8 +31,7 @@ gmted2010URL <- paste0("https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/top
 
 gmted2010Part <- terra::rast(gmted2010URL)
 ```
-The only thing that needs to be done now is to call the wrapper and specify a longitude, latitude and an elevation of the point of interest.
-Note: All coordinates need to be in World Geodetic System 1984 (WGS 84).
+The only thing that needs to be done now is to call the wrapper and specify the longitude, latitude, and elevation of the point of interest. Note: All coordinates need to be in World Geodetic System 1984 (WGS 84).
 ```{r, eval = FALSE}
 distance_to_treeline(lon = 8.65, lat = 46.87,  gstRaster = gst,  gslRaster = gsl,
                      elevationRaster = gmted2010Part, elevation = 504, pointDf = pointsAboveTreeline,
