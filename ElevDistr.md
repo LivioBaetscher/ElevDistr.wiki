@@ -37,7 +37,7 @@ distance_to_treeline(lon = 8.65, lat = 46.87,  gstRaster = gst,  gslRaster = gsl
                      elevationRaster = gmted2010Part, elevation = 504, pointDf = pointsAboveTreeline,
                      plot = FALSE, plotHist = FALSE, gstMin = 6.4, gslMin = 94)
 ```
-If using only a few points, the user should plot a map and a histogram of the local treeline height. This can be achieved by changing the default parameters: `plot = TRUE` for the map and `plotHist = TRUE` for the histogram.
+If using only a few points, the user should plot a map and a histogram of the local treeline height. This can be achieved by changing the default parameters: `plot = TRUE` for the map and `plotHist = TRUE` for the histogram.  
 Please note that you need to register a Google API in order to produce a map. A detailed explanation can be found here: [Register a Google API](https://search.r-project.org/CRAN/refmans/ggmap/html/register_google.html). You can check if you have an already registered key with `ggmap::has_google_key()`, and use the command `ggmap::ggmap_show_api_key()` to allow the wrapper to download the map of interest.
 
 ![Area image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/area.jpeg)
@@ -69,7 +69,7 @@ ranunculus <- rbind(temp1, temp2)
 
 ### Filter data
 
-Now we are ready to process the downloaded data frame. Here, I will only demonstrate how to exclude species without meaningful elevation data. Depending on your dataset and your question, this basic filtering might not be sufficient. I recommend to check out the package [CoordinateCleaner](https://cran.r-project.org/web/packages/CoordinateCleaner/index.html) and carefully considering any potential biases that must be excluded from the dataset.
+Now we are ready to process the downloaded data frame. Here, I will only demonstrate how to exclude species without meaningful elevation data. Depending on your dataset and your question, this basic filtering might not be sufficient. I recommend to check out the package [CoordinateCleaner](https://cran.r-project.org/web/packages/CoordinateCleaner/index.html) and carefully considering any potential biases that must be excluded from the dataset.  
 Here I exclude all data points where the elevation is below 0 meters, above 8’850 meters, or contain a `NA`. This is achieved by using the [tidyverse](https://cran.r-project.org/web/packages/tidyverse/index.html) package.
 ```{r message = FALSE}
 #install.packages("tidyverse") #Remove hashtag if you have not installed this package
@@ -115,7 +115,7 @@ elev <- distance_to_treeline(lon = ranunculusSampled$decimalLongitude[1:5],
                              elevation = ranunculusSampled$elevation[1:5], plot = FALSE,
                              plotHist = FALSE, gstMin = 6.4, gslMin = 94)
 ```
-Be aware that the computation time for each point is roughly three seconds, the time increases linear with the amount of input points; $O(n)$. Filtering and parallelization are suitable methods for reducing the computation time.
+Be aware that the computation time for each point is roughly three seconds, the time increases linear with the amount of input points; $O(n)$. Filtering and parallelization are suitable methods for reducing the computation time.  
 The result stored in `elev` are the computed distances to the closest local treeline.
 ```{r}
 elev
@@ -136,7 +136,7 @@ temp <- terra::rast("your_spatial_raster.tif")
 
 ## How to customize "pointsAboveTreeline"
 
-As stated in the first paragraph, users can use different climate rasters than those presented in the tutorial. However, to keep computation time low, it is recommended to recalculate the `pointsAboveTreeline` data frame.
+As stated in the first paragraph, users can use different climate rasters than those presented in the tutorial. However, to keep computation time low, it is recommended to recalculate the `pointsAboveTreeline` data frame.  
 After importing the climate raster of your choice, you can use the `generate_point_df` function to identify all points above the treeline.
 ```{r eval = FALSE}
 #Import raster of your choice
@@ -168,7 +168,7 @@ newPointsAboveTreeline2 <- newPointsAboveTreeline [keep,] #Pick the lines of int
 
 ## How the wrapper works
 
-In case that users are interested how the algorithm works, in this paragraph is explained what happens behind the scene. For simplicity, the process is explained using the same data as in the first paragraph.
+In case users are interested in how the algorithm works, this paragraph explains what happens behind the scenes. For simplicity, it is explained using the same data as in the first paragraph.  
 First the wrapper searches for the closest point above the treeline in the data frame `pointsAboveTreeline` (or what ever the user feeds into the wrapper). The closest point is searched by using a k-dimensional tree and a nearest neighbor search. Therefore, the function `get_nearest_point` calls the package [RANN](https://cran.r-project.org/web/packages/RANN/index.html). It is important to find the closest point above the treeline, because we need alpine points and non alpine points in the next steps.
 ```{r}
 pointAbove <- get_nearest_point(lon = 8.65, lat = 46.87, pointDf = pointsAboveTreeline)
@@ -194,8 +194,7 @@ After this step, the wrapper contains a safety feature: whenever there are less 
 ```{r eval = FALSE}
 plot_distr(nearestCorner = pointAbove, grid = grid$df, treelineDf = treelineDf, size = 12)
 ```
-In the final step, the treeline is sampled with a step size defined in the input argument `treelineSampling`. From all the drawn points the elevation is extracted from the
-`elevationRaster` that contains a digital elevation model. From all the elevations the median is calculated and from the `pointElevation` the estimated treeline elevation is subtracted. This function (if disired) also plots a histogram of the sampled elevation.
+In the final step, the treeline is sampled with a step size defined in the input argument `treelineSampling`. From all the drawn points the elevation is extracted from the `elevationRaster` that contains a digital elevation model. From all the elevations the median is calculated and from the `pointElevation` the estimated treeline elevation is subtracted. This function (if disired) also plots a histogram of the sampled elevation.
 ```{r}
 calculate_distance(treeline = treelineDf, elevationRaster = gmted2010Part, pointElevation = 504,
                    treelineSampling = 10, plot = FALSE)
