@@ -76,7 +76,7 @@ Here I exclude all data points where the elevation is below 0 meters, above 8’
 library("tidyverse")
 ranunculusFiltered <- ranunculus %>% filter(!is.na(elevation) & 0 < elevation & elevation < 8850)
 ```
-Furthermore, I would like to keep only entries that have “species” as an assigned taxon rank. In this particular example, no excepted variations exist.
+Furthermore, I will only keep entries that have an assigned taxon of “species”.
 ```{r}
 ranunculusFiltered <- ranunculusFiltered %>% filter(taxonRank == "SPECIES")
 ```
