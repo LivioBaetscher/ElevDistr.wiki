@@ -43,7 +43,7 @@ Please note that you need to register a Google API in order to produce a map. A 
 ![Area image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/area.jpeg)
 ![Histogram image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/histogram.jpeg)
 
-Furthermore, even though it is possible to change the treeline definition by changing the threshold for minimal growing season length and growing season temperature, this option should only be changed if you know what you are doing. Changed thresholds have a big impact on the computational output and are carefully chosen based on Paulsen and Körner, Alp. Bot. 124: 1-12 (2014).
+Furthermore, although it is possible to change the treeline definition by adjusting the thresholds for minimal growing season length and growing season temperature, this option should only be modified if you know what you are doing. Changed thresholds significantly impact the computational output and are carefully selected based on Paulsen and Körner, _Alp. Bot._ 124: 1-12 (2014).
 
 ## Process GBIF data
 
