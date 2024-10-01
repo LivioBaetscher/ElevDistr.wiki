@@ -115,8 +115,8 @@ elev <- distance_to_treeline(lon = ranunculusSampled$decimalLongitude[1:5],
                              elevation = ranunculusSampled$elevation[1:5], plot = FALSE,
                              plotHist = FALSE, gstMin = 6.4, gslMin = 94)
 ```
-Be aware that the computation time for each point is roughly three seconds, the time increases linear with the amount of input points; $O(n)$. Filtering and parallelization might be a suitable method of reducing the computation time.
-The result stored in `elev` is now the computed distance to the closest local treeline.
+Be aware that the computation time for each point is roughly three seconds, the time increases linear with the amount of input points; $O(n)$. Filtering and parallelization are suitable methods for reducing the computation time.
+The result stored in `elev` are the computed distances to the closest local treeline.
 ```{r}
 elev
 ```
