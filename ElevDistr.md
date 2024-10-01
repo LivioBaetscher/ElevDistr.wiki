@@ -1,5 +1,5 @@
 ## Getting started
-The package ElevDistr can be installed via CRAN or from GitHub using the package [devtools](https://cran.r-project.org/web/packages/devtools/index.html).  
+The package ElevDistr can be installed via CRAN or from GitHub using the package [devtools](https://CRAN.R-project.org/package=devtools).  
 Stable version from CRAN:
 ```{r, eval = FALSE}
 install.packages("ElevDistr")
