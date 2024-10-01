@@ -1,5 +1,5 @@
 ## Getting started
-The package ElevDistr can be installed via CRAN or from GitHub using the package [devtools](https://cran.r-project.org/web/packages/devtools/index.html).
+The package ElevDistr can be installed via CRAN or from GitHub using the package [devtools](https://cran.r-project.org/web/packages/devtools/index.html).  
 Stable version from CRAN:
 ```{r, eval = FALSE}
 install.packages("ElevDistr")
@@ -11,10 +11,9 @@ install.packages("devtools", repos = "http://cran.us.r-project.org")
 devtools::install_github(repo = "LivioBaetscher/ElevDistr", dependencies = TRUE, build_vignettes = TRUE)
 library("ElevDistr")
 ```
-Now everything is set up and you are ready to start.
 
 ## Process a single data point
-Computing the distance to the treeline for a single point is the easiest task. Except for climatic layers and the elevation model, ElevDistr contains everything needed for this task. First of all, it is essential that two climatic rasters are imported: one for growing season length (gsl) and one for growing season temperature (gst). I suggest to use the layers from [CHELSA](https://chelsa-climate.org/). The user is free to use different climatic layers, but it is highly recommended to customize the object `pointsAboveTreeline` when using layers other than the CHELSA rasters ([see below](#how-to-customize-pointsAboveTreeline)). The algorithm does not fail if this adjustment is not made, but it is very likely to have a negative impact on computation time.
+Computing the distance to the treeline for a single point is the easiest task. Except for climatic layers and the elevation model, ElevDistr contains everything needed for this task. First of all, it is essential that two climatic raster are imported: one for growing season length (gsl) and one for growing season temperature (gst). I suggest to use the layers from [CHELSA](https://chelsa-climate.org/). The user is free to use different climatic layers, but it is highly recommended to customize the object `pointsAboveTreeline` when using layers other than the CHELSA rasters ([see below](#how-to-customize-pointsAboveTreeline)). The algorithm does not fail if this adjustment is not made, but it is very likely to have a negative impact on computation time.
 ```{r}
 gstURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
                  "climatologies/1981-2010/bio/CHELSA_gst_1981-2010_V.2.1.tif")
@@ -24,14 +23,15 @@ gslURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
 gst <- terra::rast(gstURL)
 gsl <- terra::rast(gslURL)
 ```
-Furthermore, a digital elevation model (DEM) needs to be imported. I selected a part of the [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) model, which is provided by the U.S. Geological Survey. Importing the layer works the same way as with the climatic rasters above.
+Furthermore, a digital elevation model (DEM) needs to be imported. I selected a part of the [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) model, which is provided by the U.S. Geological Survey. Importing the layer works the same way as with the climatic raster above.
 ```{r}
 gmted2010URL <- paste0("https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/topo/downloads/GMTED/",
                       "Global_tiles_GMTED/300darcsec/med/E000/30N000E_20101117_gmted_med300.tif")
 
 gmted2010Part <- terra::rast(gmted2010URL)
 ```
-The only thing that needs to be done now is to call the wrapper and specify the longitude, latitude, and elevation of the point of interest. Note: All coordinates need to be in World Geodetic System 1984 (WGS 84).
+The only thing that needs to be done now is to call the wrapper and specify the longitude, latitude, and elevation of the point of interest.  
+Note: All coordinates need to be in World Geodetic System 1984 ('WGS-84').
 ```{r, eval = FALSE}
 distance_to_treeline(lon = 8.65, lat = 46.87,  gstRaster = gst,  gslRaster = gsl,
                      elevationRaster = gmted2010Part, elevation = 504, pointDf = pointsAboveTreeline,
@@ -43,15 +43,16 @@ Please note that you need to register a Google API in order to produce a map. A 
 ![Area image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/area.jpeg)
 ![Histogram image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/histogram.jpeg)
 
-Furthermore, although it is possible to change the treeline definition by adjusting the thresholds for minimal growing season length and growing season temperature, this option should only be modified if you know what you are doing. Changed thresholds significantly impact the computational output and are carefully selected based on Paulsen and Körner, _Alp. Bot._ 124: 1-12 (2014).
+Furthermore, although it is possible to change the treeline definition by adjusting the thresholds for minimal growing season length and growing season temperature, this option should only be modified if you know what you are doing. Changed thresholds significantly impact the computational output and are carefully selected based on Paulsen and Körner (2014) <doi:10.1007/s00035-014-0124-0>.
 
 ## Process GBIF data
 
-After explaining the basics of the wrapper function `distance_to_treeline`, I will now show an example of how to calculate entire species distribution based on GBIF data. This chapter gives the user an overview of how this R package could be used to process bigger data frames. **Remember** that just because this tool is specially designed to handle the uncertainty of spatial data, it does not mean that this approach is a one-size-fits-all solution. Depending on your question you might want to change the approach.
+After explaining the basics of the wrapper function `distance_to_treeline`, I will now show an example of how to calculate entire species distribution based on GBIF data. This chapter gives the user an overview of how this R package could be used to process bigger data frames.  
+**Remember** that just because this tool is specially designed to handle the uncertainty of spatial data, it does not mean that this approach is a one-size-fits-all solution. Depending on your question you might want to change the approach.
 
 ### Download data
 
-First, we need to access GBIF data for processing. As an example, I will download records of two species from GBIF: *Ranunculus pygmaeus* and *Ranunculus thora*. The data can be imported directly from a CSV file or using the package [rgbif](https://cran.r-project.org/web/packages/rgbif/index.html). Here the fully automatically approach with `rgbif` is demonstrated. However, if you are looking for many data points, you may hit the hard limit of 100,000 occurrences. In such a case downloading the csv file from the [GBIF](https://www.gbif.org) homepage becomes necessary.
+First, we need to access GBIF data for processing. As an example, I will download records of two species from GBIF: *Ranunculus pygmaeus* and *Ranunculus thora*. The data can be imported directly from a CSV file or using the package [rgbif](https://CRAN.R-project.org/package=rgbif). Here the fully automatically approach with `rgbif` is demonstrated. However, if you are looking for many data points, you may hit the hard limit of 100,000 occurrences. In such a case downloading the csv file from the [GBIF](https://www.gbif.org) homepage becomes necessary.
 ```{r}
 #install.packages("rgbif") #Remove hashtag if you have not installed this package
 myspecies <- c("Ranunculus pygmaeus", "Ranunculus thora")
@@ -69,8 +70,8 @@ ranunculus <- rbind(temp1, temp2)
 
 ### Filter data
 
-Now we are ready to process the downloaded data frame. Here, I will only demonstrate how to exclude species without meaningful elevation data. Depending on your dataset and your question, this basic filtering might not be sufficient. I recommend to check out the package [CoordinateCleaner](https://cran.r-project.org/web/packages/CoordinateCleaner/index.html) and carefully considering any potential biases that must be excluded from the dataset.  
-Here I exclude all data points where the elevation is below 0 meters, above 8’850 meters, or contain a `NA`. This is achieved by using the [tidyverse](https://cran.r-project.org/web/packages/tidyverse/index.html) package.
+Now we are ready to process the downloaded data frame. Here, I will only demonstrate how to exclude species without meaningful elevation data. Depending on your dataset and your question, this basic filtering might not be sufficient. I recommend to check out the package [CoordinateCleaner](https://CRAN.R-project.org/package=CoordinateCleaner) and carefully considering any potential biases that must be excluded from the dataset.  
+Here I exclude all data points where the elevation is below 0 meters, above 8’850 meters, or contain a `NA`. This is achieved by using the [tidyverse](https://CRAN.R-project.org/package=tidyverse) package.
 ```{r message = FALSE}
 #install.packages("tidyverse") #Remove hashtag if you have not installed this package
 library("tidyverse")
@@ -121,13 +122,14 @@ The result stored in `elev` are the computed distances to the closest local tree
 elev
 ```
 The function `distance_to_treeline` returns an `NA` if the required number of samples (specified by the input value `treelineSamplingSize`; default value of 10) is not reached, even with an increased search radius, or if the DEM does not cover the area of interest (as is the case in `elev[1]`).
+
 ### Increase the speed
 The way the three rasters are loaded in this tutorial, is not optimized for speed. If you would like to increase the speed it is recommended to download the layers from CHELSA:
 - [gst](https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_gst_1981-2010_V.2.1.tif)
 - [gsl](https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_gsl_1981-2010_V.2.1.tif)
 
 and the U.S. Geological Survey:
-- [GMTED2010](https://topotools.cr.usgs.gov/gmted_viewer/viewer.htm)(select the suitable tile and resolution, e.g.: Median - 30 arc-sec)
+- [GMTED2010](https://topotools.cr.usgs.gov/gmted_viewer/viewer.htm) (select the suitable tile and resolution, e.g.: Median - 30 arc-sec)
 
 If a digital elevation model of the whole globe is needed the [GTOPO30.tif](https://drive.google.com/file/d/1qgtMWPVmRCo1-zG21sUM64qgB2U1Cabr/view?usp=sharing) file can be downloaded from my Google Drive. GTOPO30 is also courtesy of the U.S. Geological Survey. All the rasters can be imported by customizing:
 ```{r eval = FALSE}
@@ -169,7 +171,7 @@ newPointsAboveTreeline2 <- newPointsAboveTreeline [keep,] #Pick the lines of int
 ## How the wrapper works
 
 In case users are interested in how the algorithm works, this paragraph explains what happens behind the scenes. For simplicity, it is explained using the same data as in the first paragraph.  
-First, the wrapper searches for the closest point above the treeline in the `pointsAboveTreeline` data frame (or what ever the user feeds into the wrapper). For the search, a k-dimensional tree and a nearest neighbour approach are used by calling the `get_nearest_point` function from the package [RANN](https://cran.r-project.org/web/packages/RANN/index.html). It is important to find a point close to the treeline because both alpine and non-alpine points are needed in the folowing steps.
+First, the wrapper searches for the closest point above the treeline in the `pointsAboveTreeline` data frame (or what ever the user feeds into the wrapper). For the search, a k-dimensional tree and a nearest neighbour approach are used by calling the `get_nearest_point` function from the package [RANN](https://CRAN.R-project.org/package=RANN). It is important to find a point close to the treeline because both alpine and non-alpine points are needed in the folowing steps.
 ```{r}
 pointAbove <- get_nearest_point(lon = 8.65, lat = 46.87, pointDf = pointsAboveTreeline)
 pointAbove
