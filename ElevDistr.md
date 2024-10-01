@@ -129,7 +129,7 @@ The way the three rasters are loaded in this tutorial, is not optimized for spee
 and the U.S. Geological Survey:
 - [GMTED2010](https://topotools.cr.usgs.gov/gmted_viewer/viewer.htm)(select the suitable tile and resolution, e.g.: Median - 30 arc-sec)
 
-If a digital elevation model of the whole globe is needed the [GTOPO30.tif](https://drive.google.com/file/d/1qgtMWPVmRCo1-zG21sUM64qgB2U1Cabr/view?usp=sharing) file can be downloaded from my Google Drive. GTOPO30 is also courtesy of the U.S. Geological Survey. All the layers can be importer by using:
+If a digital elevation model of the whole globe is needed the [GTOPO30.tif](https://drive.google.com/file/d/1qgtMWPVmRCo1-zG21sUM64qgB2U1Cabr/view?usp=sharing) file can be downloaded from my Google Drive. GTOPO30 is also courtesy of the U.S. Geological Survey. All the rasters can be imported by customizing:
 ```{r eval = FALSE}
 temp <- terra::rast("your_spatial_raster.tif")
 ```
