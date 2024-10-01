@@ -91,7 +91,7 @@ ranunculusSampled <- ranunculusFiltered %>% group_by(scientificName) %>% slice_h
 
 ### Compute distance to the treeline
 
-The data is now almost ready for classification. The classification works in the same way as in the example with a single point. The only difference: now vectors for the longitude, latitude and the elevation are used as a imput.
+Now the distance to the closest local treeline can be computed. The computation works similarly to what was explained [above](#process-a-single-data-point) with a single data point, with the difference that vectors for longitude, latitude, and elevation are used as input.
 ```{r print = FALSE}
 #Import climatic layers
 gstURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
