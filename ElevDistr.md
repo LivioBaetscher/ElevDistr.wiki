@@ -69,8 +69,8 @@ ranunculus <- rbind(temp1, temp2)
 
 ### Filter data
 
-Now we are ready to process the downloaded data frame. Here it is only presented how to exclude species with no meaningful elevation. However, depending on your data and your question this very basic filtering might not be sufficient. I recommend to check out the package [CoordinateCleaner](https://cran.r-project.org/web/packages/CoordinateCleaner/index.html) and think properly of what kind of potential bias you must exclude from your data set.
-Here I exclude all data points that are below 0 meters or above 8’850 meters above the sea level or contain a `NA`. This is achieved using the [tidyverse](https://cran.r-project.org/web/packages/tidyverse/index.html) package.
+Now we are ready to process the downloaded data frame. Here, I will only demonstrate how to exclude species without meaningful elevation data. Depending on your dataset and your question, this basic filtering might not be sufficient. I recommend to check out the package [CoordinateCleaner](https://cran.r-project.org/web/packages/CoordinateCleaner/index.html) and carefully considering any potential biases that must be excluded from the dataset.
+Here I exclude all data points where the elevation is below 0 meters, above 8’850 meters, or contain a `NA`. This is achieved by using the [tidyverse](https://cran.r-project.org/web/packages/tidyverse/index.html) package.
 ```{r message = FALSE}
 #install.packages("tidyverse") #Remove hashtag if you have not installed this package
 library("tidyverse")
