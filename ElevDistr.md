@@ -169,7 +169,7 @@ newPointsAboveTreeline2 <- newPointsAboveTreeline [keep,] #Pick the lines of int
 ## How the wrapper works
 
 In case users are interested in how the algorithm works, this paragraph explains what happens behind the scenes. For simplicity, it is explained using the same data as in the first paragraph.  
-First the wrapper searches for the closest point above the treeline in the data frame `pointsAboveTreeline` (or what ever the user feeds into the wrapper). The closest point is searched by using a k-dimensional tree and a nearest neighbor search. Therefore, the function `get_nearest_point` calls the package [RANN](https://cran.r-project.org/web/packages/RANN/index.html). It is important to find the closest point above the treeline, because we need alpine points and non alpine points in the next steps.
+First, the wrapper searches for the closest point above the treeline in the `pointsAboveTreeline` data frame (or what ever the user feeds into the wrapper). For the search, a k-dimensional tree and a nearest neighbour approach are used by calling the `get_nearest_point` function from the package [RANN](https://cran.r-project.org/web/packages/RANN/index.html). It is important to find a point close to the treeline because both alpine and non-alpine points are needed in the folowing steps.
 ```{r}
 pointAbove <- get_nearest_point(lon = 8.65, lat = 46.87, pointDf = pointsAboveTreeline)
 pointAbove
