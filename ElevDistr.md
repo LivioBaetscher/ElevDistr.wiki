@@ -83,7 +83,7 @@ ranunculusFiltered <- ranunculusFiltered %>% filter(taxonRank == "SPECIES")
 
 ### Down sampling
 
-To speed up the computation, only 100 random samples are kept. Again, the user might choose a different approach dependent on the performed filtering and the wished output accuracy.
+To speed up the computation, only 100 random samples are retained. The user might choose a different approach depending on the performed filtering and the desired output accuracy.
 ```{r}
 set.seed(42) #Set a seed for reproducible
 ranunculusSampled <- ranunculusFiltered %>% group_by(scientificName) %>% slice_head(n = 100)
