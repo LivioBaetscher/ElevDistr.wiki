@@ -24,7 +24,7 @@ gslURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
 gst <- terra::rast(gstURL)
 gsl <- terra::rast(gslURL)
 ```
-Furthermore, a digital elevation model (DEM) needs to be imported. Therefore, I choose a part of the [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) courtesy of the U.S. Geological Survey. This works very similar as shown above.
+Furthermore, a digital elevation model (DEM) needs to be imported. Therefore, I choose a part of the [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) courtesy of the U.S. Geological Survey. Importing the layer works the same way as with the climatic rasters above.
 ```{r}
 gmted2010URL <- paste0("https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/topo/downloads/GMTED/",
                       "Global_tiles_GMTED/300darcsec/med/E000/30N000E_20101117_gmted_med300.tif")
