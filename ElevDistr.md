@@ -38,7 +38,7 @@ distance_to_treeline(lon = 8.65, lat = 46.87,  gstRaster = gst,  gslRaster = gsl
                      plot = FALSE, plotHist = FALSE, gstMin = 6.4, gslMin = 94)
 ```
 If using only a few points, the user should plot a map and a histogram of the local treeline height. This can be achieved by changing the default parameters: `plot = TRUE` for the map and `plotHist = TRUE` for the histogram.
-Please note that you need to register a Google API in order to be able to produce a map. A detailed explanation on how to do this can be found here: <https://www.rdocumentation.org/packages/ggmap/versions/3.0.0>. You can check with `ggmap::has_google_key()` if you have an already registered key and use the command `ggmap::ggmap_show_api_key()` to allow the wrapper downloading the map of interest.
+Please note that you need to register a Google API in order to produce a map. A detailed explanation can be found here: <https://www.rdocumentation.org/packages/ggmap/versions/3.0.0>. You can check with `ggmap::has_google_key()` if you have an already registered key and use the command `ggmap::ggmap_show_api_key()` to allow the wrapper downloading the map of interest.
 
 ![Area image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/area.jpeg)
 ![Histogram image](https://github.com/LivioBaetscher/ElevDistr/blob/main/man/figures/histogram.jpeg)
