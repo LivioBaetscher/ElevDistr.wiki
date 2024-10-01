@@ -57,7 +57,7 @@ First, we need to access GBIF data for processing. As an example, I will downloa
 myspecies <- c("Ranunculus pygmaeus", "Ranunculus thora")
 gbifData <- rgbif::occ_data(scientificName = myspecies, hasCoordinate = TRUE, limit = 20000)
 ```
-To keep the example clear, I just keep the variables of interest: species name, longitude, latitude, elevation and the taxon rank.
+To keep the example simple, I will only store the variables of interest: species name, longitude, latitude, elevation and the taxon rank.
 ```{r}
 temp1 <- gbifData$`Ranunculus pygmaeus`$data[, c("scientificName", "decimalLatitude", "decimalLongitude",
                                                  "elevation", "taxonRank")]
