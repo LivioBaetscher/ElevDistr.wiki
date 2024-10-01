@@ -136,8 +136,8 @@ temp <- terra::rast("your_spatial_raster.tif")
 
 ## How to customize "pointsAboveTreeline"
 
-As stated in the first paragraph: If users would like to use different climatic data as presented in the tutorial, this is possible. However, to not increase the computation time drastically, it is recommended to recalculate the data frame `pointsAboveTreeline`.
-After importing the raster of your choice into R, you can use the function `generate_point_df`.
+As stated in the first paragraph, users can use different climate rasters than those presented in the tutorial. However, to keep computation time low, it is recommended to recalculate the `pointsAboveTreeline` data frame.
+After importing the climate raster of your choice, you can use the `generate_point_df` function to identify all points above the treeline.
 ```{r eval = FALSE}
 #Import raster of your choice
 gst <- terra::rast(file = "your_gst_raster.tif")
@@ -150,9 +150,9 @@ newPointsAboveTreeline <- generate_point_df(gstRaster = gst, gslRaster = gsl, st
 #Save the output
 save(newPointsAboveTreeline, file = "newPointsAboveTreeline.Rdata")
 ```
-Please note that the computation take a while, but it needs to be performed only once.
+The computation takes some time, but it only needs to be executed once.
 
-Furthermore, depending on your task you might want to exclude all the areas that are that do fall outside of the mountain polygons [GMBA](https://ilias.unibe.ch/goto_ilias3_unibe_cat_1000515.html), as we did it for `pointsAboveTreeline`. Therefore, download the shape file from the link above and proceed like the following:
+It is probably relevant to exclude all the points that are that are outside of the mountain polygons [GMBA](https://ilias.unibe.ch/ilias.php?baseClass=ilrepositorygui&cmd=infoScreen&ref_id=1047348). This was done for the `pointsAboveTreeline` data frame. To do so, download the folder from the link above and follow these steps:
 
 ```{r eval = FALSE}
 #Load the polygons of all the mountains (from the GMBA project)
