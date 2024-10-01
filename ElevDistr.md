@@ -51,7 +51,7 @@ After explaining the basics of the wrapper function `distance_to_treeline`, I wi
 
 ### Download data
 
-To be able to show multiple data processing, the first thing needed is data. For this example, we have to download two species: *Ranunculus pygmaeus* and *Ranunculus thora*. Therefore, the data might be imported directly from an excel file or use the package [rgbif](https://cran.r-project.org/web/packages/rgbif/index.html). Here the fully automatically approach with `rgbif` is shown. However, it might be the case, if you are looking for many data points you hit the hard limit of 100’000 occurrence. In such a case downloading the csv file from the [GBIF](https://www.gbif.org) homepage cannot be avoided.
+First, we need to access GBIF data for processing. As an example, I will download records of two species from GBIF: *Ranunculus pygmaeus* and *Ranunculus thora*. The data can be imported directly from a CSV file or using the package [rgbif](https://cran.r-project.org/web/packages/rgbif/index.html). Here the fully automatically approach with `rgbif` is demonstrated. However, if you are looking for many data points, you may hit the hard limit of 100,000 occurrences. In such a case downloading the csv file from the [GBIF](https://www.gbif.org) homepage becomes necessary.
 ```{r}
 #install.packages("rgbif") #Remove hashtag if you have not installed this package
 myspecies <- c("Ranunculus pygmaeus", "Ranunculus thora")
