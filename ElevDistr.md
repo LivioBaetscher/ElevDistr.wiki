@@ -24,7 +24,7 @@ gslURL <- paste0("https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/",
 gst <- terra::rast(gstURL)
 gsl <- terra::rast(gslURL)
 ```
-Furthermore, a digital elevation model (DEM) needs to be imported. Therefore, I choose part of the [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) model from the U.S. Geological Survey. Importing the layer works the same way as with the climatic rasters above.
+Furthermore, a digital elevation model (DEM) needs to be imported. I selected a part of the [GMTED2010](https://www.usgs.gov/coastal-changes-and-impacts/gmted2010) model, which is provided by the U.S. Geological Survey. Importing the layer works the same way as with the climatic rasters above.
 ```{r}
 gmted2010URL <- paste0("https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/topo/downloads/GMTED/",
                       "Global_tiles_GMTED/300darcsec/med/E000/30N000E_20101117_gmted_med300.tif")
@@ -127,9 +127,9 @@ The way the three rasters are loaded in this tutorial, is not optimized for spee
 - [gsl](https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_gsl_1981-2010_V.2.1.tif)
 
 and the U.S. Geological Survey:
-- [GMTED2010](https://topotools.cr.usgs.gov/gmted_viewer/viewer.htm)
+- [GMTED2010](https://topotools.cr.usgs.gov/gmted_viewer/viewer.htm)(select the suitable tile and resolution, e.g.: Median - 30 arc-sec)
 
-If a digital elevation model of the whole globe is needed the [GTOPO30.tif](https://drive.google.com/file/d/1qgtMWPVmRCo1-zG21sUM64qgB2U1Cabr/view?usp=sharing) file can be downloaded from my Google Drive. GTOPO30 courtesy of the U.S. Geological Survey. All the layers can be importer by using:
+If a digital elevation model of the whole globe is needed the [GTOPO30.tif](https://drive.google.com/file/d/1qgtMWPVmRCo1-zG21sUM64qgB2U1Cabr/view?usp=sharing) file can be downloaded from my Google Drive. GTOPO30 is also courtesy of the U.S. Geological Survey. All the layers can be importer by using:
 ```{r eval = FALSE}
 temp <- terra::rast("your_spatial_raster.tif")
 ```
