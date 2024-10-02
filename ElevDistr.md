@@ -197,7 +197,7 @@ After this safety loop the `plot` argument is evaluated. If it is `= TRUE` a map
 ```{r eval = FALSE}
 plot_distr(nearestCorner = pointAbove, grid = grid$df, treelineDf = treelineDf, size = 12)
 ```
-In the final step, the treeline is sampled with a step size defined in the input argument. From all the drawn points, the elevation is extracted from the `elevationRaster` (containing a digital elevation model). Of all extracted elevations, the median is calculated and subtracted from the `pointElevation` input to estimate the relative distance to the local treeline. This function is capable of plotting a histogram of the sampled and extracted elevational points, including the median.
+In the final step, the treeline is sampled with a step size defined in the input argument. From all the drawn points, the elevation is extracted from the `elevationRaster` (containing a digital elevation model). Of all extracted elevations, the median is calculated and subtracted from the `pointElevation` input to estimate the relative distance to the local treeline. This function is capable of plotting a histogram of the extracted elevation points, including the median.
 ```{r}
 calculate_distance(treeline = treelineDf, elevationRaster = gmted2010Part, pointElevation = 504,
                    treelineSampling = 10, plot = FALSE)
